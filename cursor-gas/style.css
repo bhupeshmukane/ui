@@ -1,0 +1,89 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none;
+}
+
+body {
+  background: radial-gradient(circle at center, #050505 0%, #0a0f1a 90%);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Main glowing aura */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle,
+    rgba(0, 255, 220, 0.9) 20%,
+    rgba(0, 140, 255, 0.4) 50%,
+    rgba(0, 255, 200, 0.15) 80%,
+    transparent 100%);
+  box-shadow:
+    0 0 30px rgba(0, 255, 255, 0.7),
+    0 0 70px rgba(0, 255, 255, 0.4),
+    0 0 120px rgba(0, 255, 255, 0.2);
+  filter: blur(8px);
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
+  animation: pulse 2.5s ease-in-out infinite, hueShift 10s linear infinite;
+  transition: transform 0.05s ease-out;
+}
+
+/* Breathing and glowing color shift */
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+@keyframes hueShift {
+  0% { filter: hue-rotate(0deg) blur(8px); }
+  100% { filter: hue-rotate(360deg) blur(8px); }
+}
+
+/* Air particles */
+.particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(0,255,255,0.9), transparent 70%);
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  opacity: 0.8;
+}
+
+/* Burst wave */
+.click-burst {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 255, 255, 0.5);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: burst 0.8s ease-out forwards;
+  mix-blend-mode: screen;
+}
+
+@keyframes burst {
+  from {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(5);
+    opacity: 0;
+  }
+}
